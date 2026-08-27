@@ -1,0 +1,25 @@
+=== HƯỚNG DẪN CẤU TRÚC BỘ DỮ LIỆU KHUÔN MẶT (FACE DATASET) ===
+
+Để tiến hành thu thập và chuẩn bị dữ liệu khuôn mặt cho việc huấn luyện:
+
+1. Tạo các thư mục con tương ứng với tên từng người nằm bên trong thư mục `training/dataset/`:
+   Ví dụ:
+   training/
+     dataset/
+       nguyen_van_a/
+         img1.jpg
+         img2.png
+       tran_thi_b/
+         img1.jpg
+         img2.jpg
+
+2. Đặt ít nhất từ 5 - 20 tấm ảnh sắc nét, nhiều góc nghiêng và ánh sáng khác nhau cho mỗi người.
+
+3. Sau khi thêm ảnh, chạy script tiền xử lý Python tại thư mục gốc dự án:
+   python3 training/scripts/preprocess_faces.py
+
+   Script sẽ tự động:
+   - Phát hiện vùng chứa khuôn mặt bằng OpenCV Haar Cascade.
+   - Cắt lấy phần khuôn mặt (Face Cropping).
+   - Chuẩn hóa kích thước khuôn mặt về chuẩn 160x160 pixels.
+   - Lưu kết quả vào thư mục `training/processed_data/`.
