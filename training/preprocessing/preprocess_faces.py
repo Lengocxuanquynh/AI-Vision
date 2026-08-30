@@ -7,7 +7,7 @@ def preprocess_faces(dataset_dir="training/dataset", output_dir="training/proces
     """
     if not os.path.exists(dataset_dir):
         print(f"[X] Thư mục dữ liệu nguồn '{dataset_dir}' không tồn tại.")
-        return
+        return 0
 
     # Tải Haar Cascade Classifier phát hiện khuôn mặt của OpenCV
     cascade_path = cv2.data.haarcascades + 'haarcascade_frontalface_default.xml'
@@ -15,12 +15,12 @@ def preprocess_faces(dataset_dir="training/dataset", output_dir="training/proces
 
     if face_cascade.empty():
         print("[X] Không thể nạp Haar Cascade classifier từ OpenCV.")
-        return
+        return 0
 
     os.makedirs(output_dir, exist_ok=True)
     total_processed = 0
 
-    print(f"[*] Bắt đầu xử lý dữ liệu khuôn mặt từ '{dataset_dir}' -> '{output_dir}'...")
+    print(f"[*] Bắt đầu tiền xử lý dữ liệu khuôn mặt: '{dataset_dir}' -> '{output_dir}'...")
 
     for person_name in os.listdir(dataset_dir):
         person_dir = os.path.join(dataset_dir, person_name)
@@ -56,7 +56,9 @@ def preprocess_faces(dataset_dir="training/dataset", output_dir="training/proces
                 total_processed += 1
                 print(f" [+] Đã xử lý & lưu: {output_path}")
 
-    print(f"[✓] Hoàn thành tiền xử lý! Tổng cộng {total_processed} khuôn mặt đã được trích xuất.")
+    print(f"[✓] Hoàn thành tiền xử lý! Tổng cộng {total_processed} khuôn mặt đã được trích xuất.\n")
+    return total_processed
 
 if __name__ == "__main__":
     preprocess_faces()
+

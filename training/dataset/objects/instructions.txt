@@ -1,0 +1,4 @@
+Tạo thư mục theo tên loại đồ vật, sau đó thả các hình ảnh vào.
+Ví dụ:
+dataset/objects/MyCoffeeCup/img1.jpg
+dataset/objects/MyCoffeeCup/img2.jpg
