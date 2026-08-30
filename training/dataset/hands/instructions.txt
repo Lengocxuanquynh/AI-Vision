@@ -1,0 +1,5 @@
+Tạo thư mục theo tên loại cử chỉ, sau đó thả các file JSON chứa vector tay (63 chiều) hoặc hình ảnh bàn tay vào.
+Ví dụ:
+dataset/hands/OK_Gesture/sample1.json
+dataset/hands/OK_Gesture/sample2.json
+dataset/hands/ThumbsUp/sample1.json
