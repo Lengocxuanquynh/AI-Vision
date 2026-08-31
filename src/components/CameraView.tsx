@@ -6,6 +6,7 @@ import { AiMode, AiStats, SavedFace } from "@/services/ai/types";
 import { aiEngine } from "@/services/ai/aiEngine";
 import { useCamera } from "@/components/camera/useCamera";
 import { CameraStream } from "@/components/camera/CameraStream";
+import { CameraControls, CameraSettings } from "@/components/camera/CameraControls";
 import { ModeSelector } from "@/components/ui/ModeSelector";
 import { StatsOverlay } from "@/components/ui/StatsOverlay";
 import { FaceManager } from "@/components/ui/FaceManager";
@@ -14,6 +15,7 @@ import { ObjectInventory } from "@/components/ui/ObjectInventory";
 
 const STORAGE_KEY_FACES = "ai_vision_saved_faces";
 const STORAGE_KEY_GESTURES = "ai_vision_saved_gestures";
+const STORAGE_KEY_CAMERA_SETTINGS = "ai_vision_camera_settings";
 
 export default function CameraView() {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
@@ -39,6 +41,11 @@ export default function CameraView() {
   const [savedFaces, setSavedFaces] = useState<SavedFace[]>([]);
   const [savedGestures, setSavedGestures] = useState<any[]>([]);
   const [currentInventory, setCurrentInventory] = useState<any[]>([]);
+  const [cameraSettings, setCameraSettings] = useState<CameraSettings>({
+    brightness: 100,
+    contrast: 100,
+    saturation: 100,
+  });
 
   // Camera hook
   const { videoRef, error: cameraError, startCamera } = useCamera();
@@ -60,6 +67,11 @@ export default function CameraView() {
       const storedGestures = localStorage.getItem(STORAGE_KEY_GESTURES);
       if (storedGestures) {
         setSavedGestures(JSON.parse(storedGestures));
+      }
+
+      const storedCameraSettings = localStorage.getItem(STORAGE_KEY_CAMERA_SETTINGS);
+      if (storedCameraSettings) {
+        setCameraSettings(JSON.parse(storedCameraSettings));
       }
     } catch (e) {
       console.error("Lỗi khi đọc dữ liệu LocalStorage:", e);
@@ -264,6 +276,19 @@ export default function CameraView() {
           loadingText={loadingText}
           errorMsg={displayError}
           onRetry={startCamera}
+          settings={cameraSettings}
+        />
+        <CameraControls
+          settings={cameraSettings}
+          onChange={(newSettings) => {
+            setCameraSettings(newSettings);
+            localStorage.setItem(STORAGE_KEY_CAMERA_SETTINGS, JSON.stringify(newSettings));
+          }}
+          onReset={() => {
+            const defaultSettings = { brightness: 100, contrast: 100, saturation: 100 };
+            setCameraSettings(defaultSettings);
+            localStorage.setItem(STORAGE_KEY_CAMERA_SETTINGS, JSON.stringify(defaultSettings));
+          }}
         />
         <StatsOverlay stats={stats} />
       </div>

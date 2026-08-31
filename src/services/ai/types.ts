@@ -1,6 +1,8 @@
 import { FaceDetection, FaceLandmarks68, WithFaceDescriptor, WithFaceLandmarks } from "@vladmandic/face-api";
 import { HandLandmarkerResult, Detection } from "@mediapipe/tasks-vision";
 
+export type AiMode = "all" | "face" | "hand" | "object";
+
 export interface SavedFace {
   name: string;
   descriptor: number[]; // Chuyển từ Float32Array sang mảng thông thường để dễ serialize JSON

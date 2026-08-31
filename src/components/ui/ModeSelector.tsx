@@ -21,17 +21,17 @@ export const ModeSelector: React.FC<ModeSelectorProps> = ({
   ];
 
   return (
-    <div className="glass-panel p-3 rounded-2xl flex flex-wrap items-center justify-between gap-2">
+    <div className="glass-panel p-3 rounded-2xl flex flex-wrap items-center justify-between gap-2 transition-colors duration-300">
       {/* Modes Switcher Tabs */}
-      <div className="flex items-center gap-1 bg-slate-900/80 p-1 rounded-xl border border-slate-800">
+      <div className="flex items-center gap-1.5 bg-slate-100/90 dark:bg-slate-900/90 p-1.5 rounded-xl border border-slate-200/80 dark:border-slate-800 transition-colors">
         {modes.map((mode) => (
           <button
             key={mode.id}
             onClick={() => onModeChange(mode.id)}
-            className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all ${
+            className={`flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${
               activeMode === mode.id
-                ? "bg-cyan-500 text-slate-950 shadow-md"
-                : "text-slate-400 hover:text-slate-200"
+                ? "bg-white text-cyan-700 shadow-sm border border-slate-200 dark:bg-slate-800 dark:text-cyan-400 dark:border-slate-700"
+                : "text-slate-600 hover:text-slate-900 hover:bg-white/60 dark:text-slate-400 dark:hover:text-slate-200 dark:hover:bg-slate-800/60"
             }`}
           >
             {mode.icon} {mode.label}
@@ -41,7 +41,7 @@ export const ModeSelector: React.FC<ModeSelectorProps> = ({
 
       {/* FPS Badge */}
       <div className="flex items-center gap-3">
-        <span className="text-xs font-mono px-2.5 py-1 rounded-md bg-slate-900 text-emerald-400 border border-emerald-500/30">
+        <span className="text-xs font-mono font-bold px-3 py-1.5 rounded-lg bg-emerald-50 text-emerald-700 border border-emerald-200 dark:bg-emerald-950/60 dark:text-emerald-300 dark:border-emerald-800 shadow-xs">
           FPS: {fps}
         </span>
       </div>
